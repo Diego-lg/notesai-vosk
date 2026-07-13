@@ -1,0 +1,22 @@
+{
+  "name": "notesai-vosk-service",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch:lib": "node scripts/sync-vosk-browser.mjs",
+    "fetch:model": "node scripts/package-model.mjs",
+    "build:manifest": "node scripts/write-manifest.mjs",
+    "build:health": "node scripts/write-health.mjs",
+    "build": "npm run fetch:lib && npm run fetch:model && npm run build:manifest && npm run build:health",
+    "verify": "node scripts/verify-checksums.mjs",
+    "check": "npm run verify"
+  },
+  "devDependencies": {
+    "tar": "^7.4.3"
+  }
+}

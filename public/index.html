@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Static CDN for the vosk-browser UMD bundle and Vosk model archives, used by NotesAI for browser-side speech-to-text." />
+    <meta name="build-time" content="2026-07-13T14:02:25.162Z" />
+    <title>NotesAI Vosk Service</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      body {
+        max-width: 40rem;
+        margin: 4rem auto;
+        padding: 0 1.5rem;
+        line-height: 1.55;
+      }
+      h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+      .lede { color: #555; margin-top: 0; }
+      code { background: rgba(127,127,127,0.15); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.95em; }
+      ul { padding-left: 1.25rem; }
+      a { color: #2563eb; }
+      footer { margin-top: 3rem; font-size: 0.85rem; color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>NotesAI Vosk Service</h1>
+    <p class="lede">
+      Static CDN that serves the <code>vosk-browser</code> UMD bundle and
+      Vosk model archives to the NotesAI SPA. No audio ever leaves your
+      browser &mdash; all inference runs client-side.
+    </p>
+
+    <h2>Quick links</h2>
+    <ul>
+      <li><a href="/api/v1/manifest.json">/api/v1/manifest.json</a> &mdash; model catalog (cache 5 min)</li>
+      <li><a href="/api/v1/health.json">/api/v1/health.json</a> &mdash; service health</li>
+      <li><a href="/demo/">/demo/</a> &mdash; mic + file transcription smoke test</li>
+      <li><a href="/docs/API.md">/docs/API.md</a> &mdash; URL contract for consumers</li>
+    </ul>
+
+    <h2>How consumers integrate</h2>
+    <p>
+      Fetch <code>manifest.json</code>, then load <code>vosk.js</code> and
+      the model archive. See
+      <a href="/docs/CONSUMER_INTEGRATION.md">/docs/CONSUMER_INTEGRATION.md</a>
+      for a copy-paste snippet.
+    </p>
+
+    <footer>
+      <span id="build-time-display">Latest deploy: <time datetime="2026-07-13T14:02:25.162Z">2026-07-13T14:02:25.162Z</time></span>
+    </footer>
+  </body>
+</html>

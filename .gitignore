@@ -1,0 +1,19 @@
+# Generated artifacts (commit via release workflow only)
+public/api/v1/vosk.js
+public/api/v1/manifest.json
+public/api/v1/health.json
+public/api/v1/model/
+
+# Local state from sync scripts
+scripts/.vosk-browser.json
+scripts/.package-model.json
+
+# Node
+node_modules/
+package-lock.json.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

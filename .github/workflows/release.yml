@@ -1,0 +1,82 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Vercel deploy target"
+        required: true
+        default: production
+        type: choice
+        options:
+          - production
+          - preview
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TARGET: ${{ github.event.inputs.target || 'production' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Cache Vercel build output
+        uses: actions/cache@v4
+        with:
+          path: .vercel/output
+          key: vercel-output-${{ github.ref_name }}
+          restore-keys: |
+            vercel-output-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build artifacts (downloader + packager + manifest + health)
+        run: npm run build
+
+      - name: Verify checksums
+        run: npm run verify
+
+      - name: Stage built files
+        run: |
+          git add -A public/api/v1/
+          if ! git diff --cached --quiet; then
+            git -c user.name="vosk-release-bot" \
+                -c user.email="bot@notesai.app" \
+                commit -m "chore(release): regenerate artifacts [skip ci]"
+            git push
+          fi
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@latest
+
+      - name: Pull Vercel project info
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build Vercel project
+        run: vercel build --token="$VERCEL_TOKEN"
+
+      - name: Deploy to Vercel
+        if: env.VERCEL_TARGET == 'production'
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy preview
+        if: env.VERCEL_TARGET == 'preview'
+        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"

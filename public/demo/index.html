@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vosk demo &mdash; NotesAI Vosk Service</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Vosk browser STT demo</h1>
+      <p>
+        This page loads the <code>vosk-browser</code> bundle and the small
+        English model from this service, then streams either your
+        microphone or an uploaded audio file into a Kaldi recognizer.
+      </p>
+
+      <section id="controls">
+        <button id="mic" type="button" disabled>Start mic</button>
+        <button id="mic-stop" type="button" disabled>Stop mic</button>
+        <label>
+          or upload an audio file:
+          <input id="file" type="file" accept="audio/*" disabled />
+        </label>
+      </section>
+
+      <section id="status" role="status">
+        <p id="phase">Idle.</p>
+      </section>
+
+      <section id="output">
+        <h2>Transcript</h2>
+        <pre id="partial" aria-label="Partial transcript"></pre>
+        <pre id="final" aria-label="Final transcript"></pre>
+      </section>
+
+      <p class="note">
+        First load downloads <strong>~5.6 MB</strong> of JS and
+        <strong>~40 MB</strong> of model data. Subsequent loads hit the
+        CDN cache.
+      </p>
+    </main>
+
+    <script type="module" src="demo.mjs"></script>
+  </body>
+</html>
